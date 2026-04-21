@@ -12,6 +12,10 @@
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
+        <suiteXmlFile>src/test/resources/suites/regression.xml</suiteXmlFile>
+        <browser>CHROME</browser>
+        <profile>chrome</profile>
+        <headless>false</headless>
     </properties>
 
     <dependencies>
@@ -61,8 +65,13 @@
                 <version>3.2.5</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                        <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
                     </suiteXmlFiles>
+                    <systemPropertyVariables>
+                        <browser>${browser}</browser>
+                        <profile>${profile}</profile>
+                        <headless>${headless}</headless>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>

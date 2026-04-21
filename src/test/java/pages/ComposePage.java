@@ -1,83 +1,47 @@
 package pages;
 
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
+import models.EmailMessage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import pages.components.RichTextEditor;
 
-import java.time.Duration;
-import java.util.List;
+public class ComposePage extends BasePage {
 
-public class ComposePage {
-    private final WebDriver driver;
-    private final WebDriverWait wait;
+    private static final By RECIPIENT_FIELD = By.id("compose-to");
+    private static final By SUBJECT_FIELD = By.id("compose-subject");
+    private static final By SEND_BUTTON = By.xpath("//button[normalize-space()='Надіслати']");
 
-    @FindBy(id = "compose-to")
-    private WebElement receiverField;
-    @FindBy(id = "compose-subject")
-    private WebElement subjectField;
-    @FindBy(id = "tinymce")
-    private WebElement bodyField;
-    @FindBy(xpath = "//button[normalize-space()='Надіслати']")
-    private WebElement sendButton;
+    private final RichTextEditor richTextEditor;
 
     public ComposePage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        PageFactory.initElements(driver, this);
+        super(driver);
+        this.richTextEditor = new RichTextEditor(driver, wait);
     }
 
     public void fillEmail(String to, String subject, String body) {
-        WebElement toField = wait.until(ExpectedConditions.elementToBeClickable(receiverField));
+        logger.info("[ACTION] Fill email for recipient '{}' with subject '{}'", to, subject);
+        WebElement toField = wait.until(ExpectedConditions.elementToBeClickable(RECIPIENT_FIELD));
         toField.click();
         toField.sendKeys(to);
         toField.sendKeys(Keys.TAB);
 
-        WebElement subjField = wait.until(ExpectedConditions.elementToBeClickable(subjectField));
+        WebElement subjField = wait.until(ExpectedConditions.elementToBeClickable(SUBJECT_FIELD));
         subjField.click();
         subjField.clear();
         subjField.sendKeys(subject);
+        wait.until(ExpectedConditions.attributeToBe(SUBJECT_FIELD, "value", subject));
 
-        wait.until(ExpectedConditions.attributeToBe(subjectField, "value", subject));
+        richTextEditor.typeText(body);
+    }
 
-        fillBody(body);
+    public void fillEmail(EmailMessage emailMessage) {
+        fillEmail(emailMessage.recipient(), emailMessage.subject(), emailMessage.body());
     }
 
     public void sendEmail() {
-        wait.until(ExpectedConditions.elementToBeClickable(sendButton)).click();
-    }
-
-    private void fillBody(String body) {
-        switchToEditorFrame();
-
-        WebElement bodyField = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(By.id("tinymce"))
-        );
-
-        bodyField.click();
-        bodyField.sendKeys(body);
-
-        driver.switchTo().defaultContent();
-    }
-
-    private void switchToEditorFrame() {
-        driver.switchTo().defaultContent();
-
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.tagName("iframe")));
-        List<WebElement> iframes = driver.findElements(By.tagName("iframe"));
-
-        for (int i = 0; i < iframes.size(); i++) {
-            driver.switchTo().defaultContent();
-            driver.switchTo().frame(i);
-
-            if (!driver.findElements(By.id("tinymce")).isEmpty()) {
-                return;
-            }
-        }
-
-        driver.switchTo().defaultContent();
-        throw new NoSuchElementException("Could not find iframe containing body with id='tinymce'");
+        click(SEND_BUTTON, "send button");
     }
 }
-

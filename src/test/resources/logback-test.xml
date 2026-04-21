@@ -4,18 +4,43 @@
         <resetJUL>true</resetJUL>
     </contextListener>
 
+    <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"/>
+    <property name="LOG_DIR" value="target/logs"/>
+
     <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
-            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <pattern>${LOG_PATTERN}</pattern>
         </encoder>
+    </appender>
+
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/framework.log</file>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/framework-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>14</maxHistory>
+        </rollingPolicy>
     </appender>
 
     <root level="INFO">
         <appender-ref ref="STDOUT"/>
+        <appender-ref ref="FILE"/>
     </root>
+
+    <logger name="tests" level="DEBUG"/>
+    <logger name="pages" level="DEBUG"/>
+    <logger name="config" level="DEBUG"/>
+    <logger name="listeners" level="DEBUG"/>
+    <logger name="utils" level="DEBUG"/>
+    <logger name="driver" level="DEBUG"/>
 
     <logger name="org.openqa.selenium" level="ERROR"/>
     <logger name="org.openqa.selenium.devtools" level="ERROR"/>
     <logger name="org.openqa.selenium.chromium" level="ERROR"/>
+    <logger name="org.apache.hc.client5.http" level="ERROR"/>
+    <logger name="org.apache.hc.client5.http.wire" level="ERROR"/>
+    <logger name="org.apache.hc.core5.http" level="ERROR"/>
 
 </configuration>
