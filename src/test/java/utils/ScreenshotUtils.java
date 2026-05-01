@@ -19,7 +19,7 @@ public final class ScreenshotUtils {
     private ScreenshotUtils() {
     }
 
-    public static Path captureFailureScreenshot(WebDriver driver, String testName) {
+    public static Path captureScreenshot(WebDriver driver, String testName, String label) {
         if (!(driver instanceof TakesScreenshot screenshotDriver)) {
             throw new IllegalStateException("Driver does not support screenshots");
         }
@@ -33,7 +33,7 @@ public final class ScreenshotUtils {
             Files.createDirectories(screenshotDirectory);
 
             Path targetFile = screenshotDirectory.resolve(
-                    sanitize(testName) + "_" + FILE_NAME_FORMAT.format(LocalDateTime.now()) + ".png"
+                    sanitize(testName) + "_" + sanitize(label) + "_" + FILE_NAME_FORMAT.format(LocalDateTime.now()) + ".png"
             );
 
             Files.copy(
@@ -46,6 +46,10 @@ public final class ScreenshotUtils {
         } catch (IOException exception) {
             throw new IllegalStateException("Failed to save screenshot for test: " + testName, exception);
         }
+    }
+
+    public static Path captureFailureScreenshot(WebDriver driver, String testName) {
+        return captureScreenshot(driver, testName, "failure");
     }
 
     private static String sanitize(String value) {

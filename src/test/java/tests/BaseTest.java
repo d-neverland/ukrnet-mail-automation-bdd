@@ -3,7 +3,8 @@ package tests;
 import config.TestConfig;
 import driver.Browser;
 import driver.WebDriverFactory;
-import listeners.ScreenshotOnFailureListener;
+import io.qameta.allure.testng.AllureTestNg;
+import listeners.ScreenshotListener;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.slf4j.Logger;
@@ -18,7 +19,7 @@ import utils.DriverHolder;
 
 import java.util.Locale;
 
-@Listeners(ScreenshotOnFailureListener.class)
+@Listeners({ScreenshotListener.class, AllureTestNg.class})
 public abstract class BaseTest {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(BaseTest.class);
