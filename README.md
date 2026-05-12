@@ -31,3 +31,17 @@ The framework should have:
 - Demonstrate usage of different log levels (debug, action, error, etc)
 - Configure ability to write logs in console and to save logs in a file (a new file should be created for each day). By default logs are written in console and are stored in file.
 - Test results should present on job graphics, and screenshots should be archived as artifacts.
+
+## Cucumber-JVM execution
+
+The project also supports BDD execution with Cucumber-JVM through the existing TestNG architecture.
+
+Run Cucumber scenarios with:
+
+```powershell
+mvn test '-DsuiteXmlFile=src/test/resources/suites/cucumber.xml'
+```
+
+The same suite can also be launched from IntelliJ IDEA by right-clicking `src/test/resources/suites/cucumber.xml` and running it as a TestNG suite.
+
+The Cucumber suite runs `runners.CucumberTestRunner`, uses feature files from `src/test/resources/features`, and publishes Cucumber results to Allure through `allure-cucumber7-jvm`.

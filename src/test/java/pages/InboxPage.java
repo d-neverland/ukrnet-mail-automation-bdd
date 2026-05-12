@@ -15,8 +15,6 @@ public class InboxPage extends BasePage {
     private static final By DRAFTS_FOLDER = By.xpath("//a[contains(@href,'draft')]");
     private static final By SENT_FOLDER = By.xpath("//a[contains(@href,'sent')]");
     private static final By COMPOSE_BUTTON = By.xpath("//button[@type='button' and text()='Написати листа']");
-    private static final By ACCOUNT_MENU_BUTTON = By.xpath("//div[contains(@class,'p9AQfHXy')]//button[@type='button']");
-    private static final By LOGOUT_BUTTON = By.xpath("//button[@type='button' and normalize-space()='Вийти з акаунта']");
 
     public InboxPage(WebDriver driver) {
         super(driver);
@@ -86,10 +84,5 @@ public class InboxPage extends BasePage {
         } catch (TimeoutException e) {
             return false;
         }
-    }
-
-    public void logout() {
-        click(ACCOUNT_MENU_BUTTON, "account menu button");
-        click(LOGOUT_BUTTON, "logout button");
     }
 }

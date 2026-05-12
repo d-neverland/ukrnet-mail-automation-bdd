@@ -16,6 +16,8 @@
         <browser>CHROME</browser>
         <profile>chrome</profile>
         <headless>false</headless>
+        <cucumber.version>7.34.3</cucumber.version>
+        <webdrivermanager.version>6.3.4</webdrivermanager.version>
         <allure.testng.version>2.34.0</allure.testng.version>
         <allure.maven.version>2.17.0</allure.maven.version>
         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
@@ -43,9 +45,30 @@
         </dependency>
 
         <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-cucumber7-jvm</artifactId>
+            <version>${allure.testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
             <groupId>io.github.bonigarcia</groupId>
             <artifactId>webdrivermanager</artifactId>
-            <version>5.7.0</version>
+            <version>${webdrivermanager.version}</version>
         </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
